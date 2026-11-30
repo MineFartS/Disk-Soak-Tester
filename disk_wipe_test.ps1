@@ -17,6 +17,10 @@ while ($true) {
     Get-Disk | Where-Object Number -ne 0 | Format-Table -AutoSize
 
     $Number = Read-Host "Number"
+
+    if ($Number -eq "") {
+        continue
+    }
     
     Clear-Host
     
