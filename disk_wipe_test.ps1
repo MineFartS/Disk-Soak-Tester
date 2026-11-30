@@ -1,4 +1,15 @@
 
+$PSDefaultParameterValues['*:ErrorAction'] = 'Stop'
+
+function Clear-Disk2($Number) {
+    Clear-Disk `
+        -Number $Number `
+        -RemoveData `
+        -RemoveOEM `
+        -Confirm:$false `
+        -Verbose
+}
+
 while ($true) {
 
     Clear-Host
@@ -11,31 +22,38 @@ while ($true) {
     
     try {
 
-        $Disk = Get-Disk -Number $Number -ErrorAction Stop
+        $Disk = Get-Disk -Number $Number
 
-        if ($Disk.PartitionStyle -eq 'RAW') {
-            Initialize-Disk `
-                -Number $Number `
-                -PartitionStyle GPT `
-                -ErrorAction Stop 
+        if ($Disk.PartitionStyle -ne 'RAW') {
+            Clear-Disk2 -Number $Number
         }
 
-        Clear-Disk `
+        Initialize-Disk `
             -Number $Number `
-            -RemoveData `
-            -RemoveOEM `
-            -Confirm:$false `
+            -PartitionStyle GPT `
+            -Verbose
+         
+        $part = New-Partition `
+            -DiskNumber $Number `
+            -UseMaximumSize `
+            -Verbose
+        
+        $part | Format-Volume `
+            -FileSystem NTFS `
+            -Full `
             -Verbose `
-            -ErrorAction Stop
+            -Confirm:$false
+        
+        Clear-Disk2 -Number $Number
 
         Write-Host "Disk $Number Cleared Successfully" -ForegroundColor Green
 
     } catch {
-        Write-Host "Disk $Number Cleared Unsuccessfully" -ForegroundColor Red
         Write-Host $_.Exception.Message -ForegroundColor Yellow
+        Write-Host "Disk $Number Cleared Unsuccessfully" -ForegroundColor Red
     }
 
-    Get-Disk -Number $Number | Format-Table -AutoSize
+    Get-Disk -Number $Number -ErrorAction SilentlyContinue | Format-Table -AutoSize
 
     pause
 
