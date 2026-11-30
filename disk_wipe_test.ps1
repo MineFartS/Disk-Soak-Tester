@@ -3,7 +3,7 @@ while ($true) {
 
     Clear-Host
 
-    Get-Disk | Where-Object Number -ne 0
+    Get-Disk | Where-Object Number -ne 0 | Format-Table -AutoSize
 
     $Number = Read-Host "Number"
 
@@ -22,7 +22,7 @@ while ($true) {
         Write-Host "Disk $Number Cleared Unsuccessfully" -ForegroundColor Red
     }
 
-    Get-Disk -Number $Number
+    Get-Disk -Number $Number | Format-Table -AutoSize
 
     pause
 
