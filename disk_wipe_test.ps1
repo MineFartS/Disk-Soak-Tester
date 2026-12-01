@@ -10,23 +10,23 @@ function Clear-Disk2($Number) {
         -Verbose
 }
 
-function Format-DiskTable([Parameter(ValueFromPipeline)] $table) {
-    $table `
-    | Select-Object Number, FriendlyName, @{
-        Name = 'Total Size'
+$DiskTableFormat = @(
+    "Number",
+    "FriendlyName", 
+    @{
+        Label = "Total Size"
         Expression = { 
             if ($_.Size -ge 1TB) { "{0:N2} TB" -f ($_.Size / 1TB) } 
             else { "{0:N2} GB" -f ($_.Size / 1GB) } 
         }
-    } `
-    | Format-Table -AutoSize
-}
+    }
+)
 
 while ($true) {
 
     Clear-Host
 
-    Get-Disk | Where-Object Number -ne 0 | Format-DiskTable
+    Get-Disk | Where-Object Number -ne 0 | Format-Table $DiskTableFormat -AutoSize
 
     $Number = Read-Host "Number"
 
@@ -69,7 +69,7 @@ while ($true) {
         Write-Host "Disk $Number Cleared Unsuccessfully" -ForegroundColor Red
     }
 
-    Get-Disk -Number $Number -ErrorAction SilentlyContinue | Format-DiskTable
+    Get-Disk -Number $Number -ErrorAction SilentlyContinue | Format-Table $DiskTableFormat -AutoSize
 
     pause
 
