@@ -26,6 +26,8 @@ while ($true) {
 
     Clear-Host
 
+    pnputil.exe /scan-devices
+
     Get-Disk | Where-Object Number -ne 0 | Format-Table $DiskTableFormat -AutoSize
 
     $Number = Read-Host "Number"
