@@ -1,5 +1,11 @@
+param(
+    [int32] $Slot
+)
+
 
 $PSDefaultParameterValues['*:ErrorAction'] = 'Stop'
+
+$Host.UI.RawUI.WindowTitle = "Slot $Slot"
 
 function Clear-Disk2($Number) {
     Clear-Disk `
@@ -37,6 +43,8 @@ while ($true) {
     }
     
     Clear-Host
+
+    $msg = "Disk $Number in Slot $Slot Cleared"
     
     try {
 
@@ -64,11 +72,11 @@ while ($true) {
         
         Clear-Disk2 -Number $Number
 
-        Write-Host "Disk $Number Cleared Successfully" -ForegroundColor Green
+        Write-Host $msg + " Successfully" -ForegroundColor Green
 
     } catch {
         Write-Host $_.Exception.Message -ForegroundColor Yellow
-        Write-Host "Disk $Number Cleared Unsuccessfully" -ForegroundColor Red
+        Write-Host $msg + " Unsuccessfully" -ForegroundColor Red
     }
 
     Get-Disk -Number $Number -ErrorAction SilentlyContinue | Format-Table $DiskTableFormat -AutoSize
