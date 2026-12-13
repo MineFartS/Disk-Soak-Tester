@@ -1,20 +1,11 @@
 param(
-    [int32] $Slot
+    [int32] $Slot,
+    [String] $Letter
 )
-
 
 $PSDefaultParameterValues['*:ErrorAction'] = 'Stop'
 
 $Host.UI.RawUI.WindowTitle = "Slot $Slot"
-
-function Clear-Disk2($Number) {
-    Clear-Disk `
-        -Number $Number `
-        -RemoveData `
-        -RemoveOEM `
-        -Confirm:$false `
-        -Verbose
-}
 
 $DiskTableFormat = @(
     "Number",
@@ -51,7 +42,12 @@ while ($true) {
         $Disk = Get-Disk -Number $Number
 
         if ($Disk.PartitionStyle -ne 'RAW') {
-            Clear-Disk2 -Number $Number
+            Clear-Disk `
+                -Number $Number `
+                -RemoveData `
+                -RemoveOEM `
+                -Confirm:$false `
+                -Verbose
         }
 
         Initialize-Disk `
@@ -61,16 +57,16 @@ while ($true) {
          
         $part = New-Partition `
             -DiskNumber $Number `
+            -DriveLetter $Letter `
             -UseMaximumSize `
             -Verbose
         
         $part | Format-Volume `
             -FileSystem NTFS `
-            -Full `
             -Verbose `
             -Confirm:$false
         
-        Clear-Disk2 -Number $Number
+        & "$PSScriptRoot\stressdisk.exe" run "$Letter`:"
 
         Write-Host $msg + " Successfully" -ForegroundColor Green
 
