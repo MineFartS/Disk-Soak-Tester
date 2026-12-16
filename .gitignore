@@ -1,2 +1,4 @@
 stressdisk_stats.json
 stressdisk.log
+/__pycache__
+/.venv
