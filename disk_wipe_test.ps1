@@ -74,9 +74,17 @@ while ($true) {
             -Verbose `
             -Confirm:$false
         
-        & "$PSScriptRoot\stressdisk.exe" run "$Letter`:"
+        $var = New-Variable `
+            -Name ([guid]::NewGuid().ToString("N")) `
+            -Value $null `
+            -PassThru
 
-        Write-SuccessMsg $true
+        & "$PSScriptRoot\stressdisk.exe" 'run' "$Letter`:" *>&1 `
+            | Tee-Object -Variable $var.Name
+        
+        $outp = (Get-Variable $var.Name).Value
+
+        Write-SuccessMsg ($outp -notcontains "A device which does not exist was specified")
 
     } catch {
         Write-Host $_.Exception.Message -ForegroundColor Yellow
