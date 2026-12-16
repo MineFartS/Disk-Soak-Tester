@@ -1,8 +1,7 @@
-from philh_myftp_biz.terminal import cls, pause
-from ctypes import windll
+from philh_myftp_biz.terminal import cls, pause, setTitle
 from . import glob, utils
 
-windll.kernel32.SetConsoleTitleW(f"Slot {glob.SLOT}")
+setTitle(f"Slot {glob.SLOT}")
 
 while True:
 

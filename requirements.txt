@@ -1,1 +1,1 @@
-philh_myftp_biz @ git+https://github.com/philh-myftp-biz/PythonPackage@731ea86
+philh_myftp_biz @ git+https://github.com/philh-myftp-biz/PythonPackage@bd94bf4
