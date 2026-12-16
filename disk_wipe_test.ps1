@@ -79,8 +79,10 @@ while ($true) {
             -Value $null `
             -PassThru
 
-        & "$PSScriptRoot\stressdisk.exe" 'run' "$Letter`:" *>&1 `
-            | Tee-Object -Variable $var.Name
+        & "$PSScriptRoot\stressdisk.exe" `
+            '-statsfile' "$env:TEMP\$($var.Name).json" `
+            'run' "$Letter`:" `
+            *>&1 | Tee-Object -Variable $var.Name
         
         $outp = (Get-Variable $var.Name).Value
 
