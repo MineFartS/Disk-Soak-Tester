@@ -23,11 +23,9 @@ while True:
             "-Letter", glob.LETTER,
         )
 
-        # Stream stressdisk.exe live to console while capturing output
-        proc = utils.cmd(
-            "stressdisk.exe",
-            "-statsfile", glob.STATSFILE.as_posix(),
-            "run", f"{glob.LETTER}:",
+        proc = utils.ps(
+            "stressdisk.ps1",
+            "-Letter", glob.LETTER,
         )
 
         device_missing = "A device which does not exist was specified" in proc
