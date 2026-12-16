@@ -1,18 +1,11 @@
-from tempfile import gettempdir
 from ctypes import windll
 from pathlib import Path
-from uuid import uuid4
-from sys import argv
 
 from philh_myftp_biz.terminal import cls, pause, print as _print
 from philh_myftp_biz.process.popen import Popen2, STDOUT
 from philh_myftp_biz.db import Color
 
-SLOT:   int = int(argv[1])
-LETTER: str = argv[2]
-NUMBER: int = -1
-
-stats_file = Path(gettempdir()) / f"{uuid4().hex}.json"
+from . import glob
 
 def cmd(*args:str) -> str:
     p = Popen2(
@@ -33,9 +26,9 @@ def write_success_msg(success: bool) -> None:
     else:
         color = Color.RED
         word = "Unsuccessfully"
-    _print("Disk", NUMBER, "in Slot", SLOT, "Cleared", word, color=color)
+    _print("Disk", glob.NUMBER, "in Slot", glob.SLOT, "Cleared", word, color=color)
 
-windll.kernel32.SetConsoleTitleW(f"Slot {SLOT}")
+windll.kernel32.SetConsoleTitleW(f"Slot {glob.SLOT}")
 
 while True:
 
@@ -44,7 +37,7 @@ while True:
     cmd("pnputil.exe", "/scan-devices")
     ps('print_disks.ps1')
 
-    NUMBER = int(input("Number: "))
+    glob.NUMBER = int(input("Number: "))
 
     cls()
 
@@ -52,22 +45,22 @@ while True:
 
         ps(
             "mk_volume.ps1",
-            "-Number", NUMBER,
-            "-Letter", LETTER,
+            "-Number", glob.NUMBER,
+            "-Letter", glob.LETTER,
         )
 
         # Stream stressdisk.exe live to console while capturing output
         proc = cmd(
             "stressdisk.exe",
-            "-statsfile", stats_file.as_posix(),
-            "run", f"{LETTER}:",
+            "-statsfile", glob.STATSFILE.as_posix(),
+            "run", f"{glob.LETTER}:",
         )
 
         device_missing = "A device which does not exist was specified" in proc
         write_success_msg(not device_missing)
     
     finally:
-        stats_file.unlink(True)
+        glob.STATSFILE.unlink(True)
 
     ps('print_disks.ps1')
 
