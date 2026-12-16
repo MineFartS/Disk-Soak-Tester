@@ -19,6 +19,15 @@ $DiskTableFormat = @(
     }
 )
 
+function Write-SuccessMsg([bool]$Success) {
+    $msg = "Disk $Number in Slot $Slot Cleared"
+    if ($Success) {
+        Write-Host $msg + " Successfully" -ForegroundColor Green
+    } else {
+        Write-Host $msg + " Unsuccessfully" -ForegroundColor Red
+    }
+}
+
 while ($true) {
 
     Clear-Host
@@ -35,7 +44,6 @@ while ($true) {
     
     Clear-Host
 
-    $msg = "Disk $Number in Slot $Slot Cleared"
     
     try {
 
@@ -68,11 +76,11 @@ while ($true) {
         
         & "$PSScriptRoot\stressdisk.exe" run "$Letter`:"
 
-        Write-Host $msg + " Successfully" -ForegroundColor Green
+        Write-SuccessMsg $true
 
     } catch {
         Write-Host $_.Exception.Message -ForegroundColor Yellow
-        Write-Host $msg + " Unsuccessfully" -ForegroundColor Red
+        Write-SuccessMsg $false
     }
 
     Get-Disk -Number $Number -ErrorAction SilentlyContinue | Format-Table $DiskTableFormat -AutoSize
