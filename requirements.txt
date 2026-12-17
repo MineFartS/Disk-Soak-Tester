@@ -1,1 +1,1 @@
-philh_myftp_biz @ git+https://github.com/philh-myftp-biz/PythonPackage@bd94bf4
+philh_myftp_biz==2026.12.17
