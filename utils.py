@@ -25,6 +25,6 @@ def print_success(success: bool) -> None:
         color = Color.RED
         word = "Unsuccessfully"
     
-    _print("Disk", glob.NUMBER, "in Slot", glob.SLOT, "Cleared", word, color=color)
+    _print("Disk", str(glob.NUMBER), "in Slot", str(glob.SLOT), "Cleared", word, color=color)
 
 
