@@ -15,7 +15,10 @@ while True:
     utils.cmd("pnputil.exe", "/scan-devices")
     utils.ps('print_disks.ps1')
 
-    glob.NUMBER = int(input("Number: "))
+    try:
+        glob.NUMBER = int(input("Number: "))
+    except ValueError:
+        continue
 
     cls()
 
