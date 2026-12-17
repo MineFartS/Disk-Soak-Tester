@@ -2,7 +2,9 @@ param (
     [String] $Letter
 )
 
-$guidstr = [guid]::NewGuid().ToString("N")
+$disk = Get-Partition -DriveLetter $Letter | Get-Disk
+
+$guidstr = $disk.SerialNumber.Trim()
 
 $StatsFile = "$env:TEMP\$guidstr.json"
 
