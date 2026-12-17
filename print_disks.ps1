@@ -1,5 +1,5 @@
 param(
-    [int32] $Number = $null
+    [nullable[int]] $Number = $null
 )
 
 $DiskTableFormat = @(
@@ -18,13 +18,11 @@ $DiskTableFormat = @(
     }
 )
 
-$disks = $null
+$disks = Get-Disk
 if ($Number -eq $null) {
-    $disks = Get-Disk `
-        -Number $Number `
-        -ErrorAction SilentlyContinue
+    $disks = $disks | Where-Object Number -ne 0
 } else {
-    $disks = (Get-Disk | Where-Object Number -ne 0)
+    $disks = $disks | Where-Object Number -eq $Number
 }
  
 
