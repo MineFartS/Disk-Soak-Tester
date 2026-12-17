@@ -1,7 +1,5 @@
-from philh_myftp_biz.terminal import cls, pause, setTitle
+from philh_myftp_biz.terminal import cls, pause
 from . import glob, utils
-
-setTitle(f"Slot {glob.SLOT}")
 
 err_strs = [
     "A device which does not exist was specified",
