@@ -10,3 +10,5 @@ $StatsFile = "$env:TEMP\$guidstr.json"
     '-statsfile' $StatsFile `
     'run' "$Letter`:" `
 
+Remove-Item $StatsFile -Force
+

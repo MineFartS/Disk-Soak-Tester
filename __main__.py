@@ -14,24 +14,19 @@ while True:
 
     cls()
 
-    try:
+    utils.ps(
+        "mk_volume.ps1",
+        "-Number", glob.NUMBER,
+        "-Letter", glob.LETTER,
+    )
 
-        utils.ps(
-            "mk_volume.ps1",
-            "-Number", glob.NUMBER,
-            "-Letter", glob.LETTER,
-        )
+    proc = utils.ps(
+        "stressdisk.ps1",
+        "-Letter", glob.LETTER,
+    )
 
-        proc = utils.ps(
-            "stressdisk.ps1",
-            "-Letter", glob.LETTER,
-        )
-
-        device_missing = "A device which does not exist was specified" in proc
-        utils.print_success(not device_missing)
-    
-    finally:
-        glob.STATSFILE.unlink(True)
+    device_missing = "A device which does not exist was specified" in proc
+    utils.print_success(not device_missing)
 
     utils.ps('print_disks.ps1')
 
