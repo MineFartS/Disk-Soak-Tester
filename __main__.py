@@ -3,6 +3,11 @@ from . import glob, utils
 
 setTitle(f"Slot {glob.SLOT}")
 
+err_strs = [
+    "A device which does not exist was specified",
+    "Error while writing",
+]
+
 while True:
 
     cls()
@@ -25,8 +30,8 @@ while True:
         "-Letter", glob.LETTER,
     )
 
-    device_missing = "A device which does not exist was specified" in proc
-    utils.print_success(not device_missing)
+    errored = any(map(proc.__contains__, err_strs))
+    utils.print_success(not errored)
 
     utils.ps('print_disks.ps1')
 
