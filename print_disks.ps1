@@ -6,6 +6,10 @@ $DiskTableFormat = @(
     "Number",
     "FriendlyName", 
     @{
+        Label = "SerialNumber"
+        Expression = { $_.SerialNumber.Trim() }
+    },
+    @{
         Label = "Total Size"
         Expression = { 
             if ($_.Size -ge 1TB) { "{0:N2} TB" -f ($_.Size / 1TB) } 
