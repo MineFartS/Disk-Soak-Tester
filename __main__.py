@@ -6,6 +6,7 @@ setTitle(f"Slot {glob.SLOT}")
 err_strs = [
     "A device which does not exist was specified",
     "Error while writing",
+    "The system cannot find the path specified",
 ]
 
 while True:
