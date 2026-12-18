@@ -2,3 +2,6 @@ stressdisk_stats.json
 stressdisk.log
 /__pycache__
 /.venv
+/build
+run.exe
+run.spec

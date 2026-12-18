@@ -1,7 +1,10 @@
 from pathlib import Path
 from sys import argv
+import sys
 
 ROOT = Path(__file__).parent
+if hasattr(sys, "_MEIPASS"):
+    ROOT = Path(sys._MEIPASS)
 
 SLOT:   int = int(argv[1])
 LETTER: str = argv[2]
