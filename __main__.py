@@ -36,7 +36,10 @@ while True:
     errored = any(map(proc.__contains__, err_strs))
     utils.print_success(not errored)
 
-    utils.ps('print_disks.ps1')
+    utils.ps(
+        'print_disks.ps1',
+        '-Number', glob.NUMBER,
+    )
 
     pause()
 
