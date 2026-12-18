@@ -22,11 +22,12 @@ while True:
 
     cls()
 
-    utils.ps(
-        "mk_volume.ps1",
-        "-Number", glob.NUMBER,
-        "-Letter", glob.LETTER,
-    )
+    if not glob.MNT.exists():
+        utils.ps(
+            "mk_volume.ps1",
+            "-Number", glob.NUMBER,
+            "-Letter", glob.LETTER,
+        )
 
     proc = utils.ps(
         "stressdisk.ps1",
