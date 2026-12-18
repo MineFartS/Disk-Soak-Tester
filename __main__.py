@@ -1,5 +1,5 @@
 from philh_myftp_biz.terminal import cls, pause
-from . import glob, utils
+from . import utils, var
 
 err_strs = [
     "A device which does not exist was specified",
@@ -16,23 +16,23 @@ while True:
     utils.ps('print_disks.ps1')
 
     try:
-        glob.NUMBER = int(input("Number: "))
+        var.NUMBER = int(input("Number: "))
     except ValueError:
         continue
 
     cls()
 
-    if not glob.MARKER.exists():
+    if not var.MARKER.exists():
         utils.ps(
             "mk_volume.ps1",
-            "-Number", glob.NUMBER,
-            "-Letter", glob.LETTER,
+            "-Number", var.NUMBER,
+            "-Letter", var.LETTER,
         )
-        glob.MARKER.touch()
+        var.MARKER.touch()
 
     proc = utils.ps(
         "stressdisk.ps1",
-        "-Letter", glob.LETTER,
+        "-Letter", var.LETTER,
     )
 
     errored = any(map(proc.__contains__, err_strs))
@@ -40,7 +40,7 @@ while True:
 
     utils.ps(
         'print_disks.ps1',
-        '-Number', glob.NUMBER,
+        '-Number', var.NUMBER,
     )
 
     pause()

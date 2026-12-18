@@ -1,12 +1,12 @@
 from philh_myftp_biz.process.popen import Popen2, STDOUT
 from philh_myftp_biz.terminal import print as _print
 from philh_myftp_biz.db import Color
-from . import glob
+from . import var
 
 def cmd(*args:str) -> str:
     p = Popen2(
         args = args,
-        cwd = glob.ROOT,
+        cwd = var.ROOT,
         stderr = STDOUT,
     )
     p.wait()
@@ -24,6 +24,6 @@ def print_success(success: bool) -> None:
         color = Color.RED
         word = "Unsuccessfully"
     
-    _print("Disk", str(glob.NUMBER), "in Slot", str(glob.SLOT), "Cleared", word, color=color)
+    _print("Disk", str(var.NUMBER), "in Slot", str(var.SLOT), "Cleared", word, color=color)
 
 
