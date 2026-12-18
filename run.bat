@@ -5,8 +5,8 @@ for %%I in ("%~dp0.") do set "DirName=%%~nxI"
 
 call "%~dp0\venv.bat" activate
 
-pushd "%~dp0\.."
-python -m "%DirName%" %*
+pushd "%~dp0"
+python __main__.py %*
 popd
 
 call "%~dp0\venv.bat" deactivate

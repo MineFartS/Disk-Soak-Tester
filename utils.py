@@ -1,7 +1,7 @@
 from philh_myftp_biz.process.popen import Popen2, STDOUT
 from philh_myftp_biz.terminal import print as _print
 from philh_myftp_biz.db import Color
-from . import var
+import var
 
 def cmd(*args:str) -> str:
     p = Popen2(

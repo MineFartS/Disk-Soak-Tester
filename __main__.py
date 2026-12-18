@@ -1,5 +1,5 @@
 from philh_myftp_biz.terminal import cls, pause
-from . import utils, var
+import utils, var
 
 err_strs = [
     "A device which does not exist was specified",
