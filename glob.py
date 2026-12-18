@@ -1,6 +1,8 @@
 from pathlib import Path
 from sys import argv
 
+ROOT = Path(__file__).parent
+
 SLOT:   int = int(argv[1])
 LETTER: str = argv[2]
 NUMBER: int = -1

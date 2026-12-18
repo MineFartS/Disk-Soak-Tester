@@ -1,13 +1,12 @@
 from philh_myftp_biz.process.popen import Popen2, STDOUT
 from philh_myftp_biz.terminal import print as _print
 from philh_myftp_biz.db import Color
-from pathlib import Path
 from . import glob
 
 def cmd(*args:str) -> str:
     p = Popen2(
         args = args,
-        cwd = Path(__file__).parent,
+        cwd = glob.ROOT,
         stderr = STDOUT,
     )
     p.wait()
