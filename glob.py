@@ -6,4 +6,5 @@ LETTER: str = argv[2]
 NUMBER: int = -1
 
 MNT = Path(f"{LETTER}:/")
+MARKER = MNT / f"{SLOT}-{LETTER}-{NUMBER}.txt"
 

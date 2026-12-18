@@ -22,12 +22,13 @@ while True:
 
     cls()
 
-    if not glob.MNT.exists():
+    if not glob.MARKER.exists():
         utils.ps(
             "mk_volume.ps1",
             "-Number", glob.NUMBER,
             "-Letter", glob.LETTER,
         )
+        glob.MARKER.touch()
 
     proc = utils.ps(
         "stressdisk.ps1",
