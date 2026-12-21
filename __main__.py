@@ -22,13 +22,13 @@ while True:
 
     cls()
 
-    if not var.MARKER.exists():
+    if not var.MARKER.exists:
         utils.ps(
             "mk_volume.ps1",
             "-Number", var.NUMBER,
             "-Letter", var.LETTER,
         )
-        var.MARKER.touch()
+        var.MARKER.open('w').close()
 
     proc = utils.ps(
         "stressdisk.ps1",

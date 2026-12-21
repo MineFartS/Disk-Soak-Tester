@@ -1,4 +1,4 @@
-from pathlib import Path
+from philh_myftp_biz.pc import Path
 from sys import argv
 import sys
 
