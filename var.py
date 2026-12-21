@@ -6,10 +6,9 @@ ROOT = Path(__file__).parent
 if hasattr(sys, "_MEIPASS"):
     ROOT = Path(sys._MEIPASS)
 
-SLOT:   int = int(argv[1])
-LETTER: str = argv[2]
+LETTER: str = argv[1]
 NUMBER: int = -1
 
 MNT = Path(f"{LETTER}:/")
-MARKER = MNT / f"{SLOT}-{LETTER}-{NUMBER}.txt"
+MARKER = MNT / f"{LETTER}-{NUMBER}.txt"
 
