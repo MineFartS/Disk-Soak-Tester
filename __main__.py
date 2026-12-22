@@ -3,7 +3,6 @@ import utils, var
 
 err_strs = [
     "A device which does not exist was specified",
-    "Error while writing",
     "The system cannot find the path specified",
     "The file or directory is corrupted and unreadable"
 ]
