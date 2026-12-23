@@ -2,7 +2,9 @@ param (
     [String] $Letter
 )
 
-$disk = Get-Partition -DriveLetter $Letter | Get-Disk
+$partition = Get-Partition -DriveLetter $Letter
+$disk      = $partition | Get-Disk
+$volume    = $partition | Get-Volume
 
 $guidstr = $disk.SerialNumber.Trim()
 
@@ -12,10 +14,13 @@ $Host.UI.RawUI.WindowTitle = $guidstr
 $StatsFile = "$env:TEMP\$guidstr.json"
 $LogFile   = "$env:TEMP\$guidstr.log"
 
+$minutes = ($volume.Size / 100GB) * 20
+$minutes = [math]::Round($minutes)
+
 & "$PSScriptRoot\stressdisk.exe" `
     '-logfile' $LogFile `
     '-statsfile' $StatsFile `
-    '-duration' '8h' `
+    '-duration' "$minutes`m" `
     'run' "$Letter`:" `
 
 Remove-Item $StatsFile -Force
