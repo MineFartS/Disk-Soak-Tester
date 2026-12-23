@@ -15,6 +15,7 @@ $LogFile   = "$env:TEMP\$guidstr.log"
 & "$PSScriptRoot\stressdisk.exe" `
     '-logfile' $LogFile `
     '-statsfile' $StatsFile `
+    '-duration' '8h' `
     'run' "$Letter`:" `
 
 Remove-Item $StatsFile -Force
