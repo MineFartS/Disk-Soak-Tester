@@ -4,7 +4,8 @@ import utils, var
 err_strs = [
     "A device which does not exist was specified",
     "The system cannot find the path specified",
-    "The file or directory is corrupted and unreadable"
+    "The file or directory is corrupted and unreadable",
+    "Data error (cyclic redundancy check)",
 ]
 
 while True:
